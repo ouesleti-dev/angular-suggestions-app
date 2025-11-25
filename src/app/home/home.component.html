@@ -1,0 +1,51 @@
+<div class="container my-5">
+  
+  <h1 class="text-center mb-4 text-primary">{{ title }}</h1>
+
+  <div class="card shadow-lg">
+    <div class="card-header bg-success text-white text-center">
+      <h4 class="mb-0">Liste des Produits</h4>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover table-striped align-middle mb-0">
+        <thead class="table-success">
+          <tr class="text-center">
+            <th scope="col">👍 Action</th>
+            <th scope="col">🛒 Nom du produit</th>
+            <th scope="col">💰 Prix</th>
+            <th scope="col">📦 Quantité</th>
+            <th scope="col">❤️ Nombre de Likes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products" class="text-center">
+           
+            <td>
+              <button class="btn btn-outline-danger btn-sm" (click)="likeProduct(product)">
+                ❤️ Like
+              </button>
+              <button class="btn btn-outline-danger btn-sm" (click)="buyProduct(product)">
+                 buy
+              </button>
+            </td>
+
+            <td><strong>{{ product.name }}</strong></td>
+            <td>{{ product.price | currency:'EUR':'symbol':'1.2-2' }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>
+              <span class="badge bg-danger px-3 py-2">
+                {{ product.nbrLike }}
+              </span>
+            </td>
+            
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <button class="btn btn-success mt-3" (click)="save()">
+    💾 Save
+  </button>
+</div>
